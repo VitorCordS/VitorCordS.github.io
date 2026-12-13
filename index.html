@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitorCordS — Em Construção · Projetos Open-Source</title>
+  <meta name="description" content="Portfólio em construção de Vitor Cordeiro (VitorCordS). Conheça o projeto open-source DeskHub Smart Display em /deskhub." />
+  <link rel="icon" type="image/png" href="./deskhub/assets/icon-128.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090f;
+      --card: #0f1420;
+      --border: #232e46;
+      --text: #eef2fa;
+      --muted: #93a1bc;
+      --cyan: #00d2ff;
+      --purple: #7c6dff;
+      --green: #1ed760;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(0, 210, 255, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(124, 109, 255, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+    }
+    .shell {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(0, 210, 255, 0.08);
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      color: #a9ebff;
+      letter-spacing: 0.4px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(32px, 5vw, 48px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 14px 0 10px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero p {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 580px;
+      line-height: 1.6;
+    }
+
+    .featured-card {
+      background: linear-gradient(145deg, rgba(18, 25, 40, 0.94), rgba(11, 15, 24, 0.96));
+      border: 1px solid rgba(0, 210, 255, 0.38);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.5), 0 0 36px rgba(0, 210, 255, 0.08);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .featured-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+    .feat-icon {
+      width: 88px;
+      height: 88px;
+      flex-shrink: 0;
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(0, 210, 255, 0.22);
+    }
+    .feat-body { flex: 1; min-width: 0; }
+    .feat-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.9px;
+      margin-bottom: 6px;
+    }
+    .feat-body h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .feat-body p {
+      font-size: 13.8px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: #cad5ea;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0077ff);
+      color: #050a14;
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--cyan); }
+
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 12.5px;
+      color: #6f7c96;
+    }
+    .footer a { color: #a7b4cc; text-decoration: none; }
+    .footer a:hover { color: var(--cyan); }
+
+    @media (max-width: 600px) {
+      .featured-card { flex-direction: column; align-items: flex-start; }
+      .feat-icon { width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="status-pill">
+        <span class="dot"></span>
+        <span>PORTFÓLIO EM CONSTRUÇÃO · EM BREVE EM VACME.COM.BR</span>
+      </div>
+      <h1>Olá, eu sou <span>VitorCordS</span>.</h1>
+      <p>
+        Meu novo espaço pessoal ainda está sendo montado, mas você já pode explorar meu principal projeto open-source de hardware &amp; software clicando abaixo.
+      </p>
+    </section>
+
+    <section class="featured-card">
+      <img src="./deskhub/assets/icon-128.png" alt="DeskHub" class="feat-icon" />
+      <div class="feat-body">
+        <div class="feat-kicker">PROJETO EM DESTAQUE · OPEN SOURCE (MIT)</div>
+        <h2>DeskHub — PC Smart Display</h2>
+        <p>
+          Ecossistema completo para ESP8266 (Mini 1.8", Pro Touch 2.4" + SD e Circle 1.28") com Spotify API, Discord RPC + Avatares Reais, Steam API, Teclado Wi-Fi Touch, DeskHub Studio Windows e Extensão Firefox.
+        </p>
+        <div class="chips">
+          <span class="chip">Mini v2.8</span>
+          <span class="chip">Pro Touch v3.1</span>
+          <span class="chip">Circle v1.1</span>
+          <span class="chip">DeskHub Studio</span>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="./deskhub/">Abrir Landing Page (/deskhub) →</a>
+          <a class="btn btn-outline" href="https://github.com/VitorCordS" target="_blank" rel="noopener">Perfil GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Vitor Cordeiro (@VitorCordS)</span>
+      <span><a href="./deskhub/">/deskhub</a> · <a href="https://github.com/VitorCordS" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </main>
+</body>
+</html>
